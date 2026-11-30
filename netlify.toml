@@ -1,0 +1,109 @@
+# ADESMY Fiber Optics — Netlify Deployment & Routing Configuration
+# Docs: https://docs.netlify.com/configure-builds/file-based-configuration/
+
+[build]
+  publish = "."
+
+# Enable Pretty URLs so Netlify automatically serves flat .html files at clean
+# slash routes (/about, /services, /gallery, /reviews, /contact) and normalizes
+# .html extensions and trailing slashes without causing redirect loops.
+[build.processing]
+  skip_processing = false
+
+[build.processing.html]
+  pretty_urls = true
+
+# ---------------------------------------------------------------------------
+# Clean Slash Route Aliases (301 Permanent Redirects)
+# ---------------------------------------------------------------------------
+
+[[redirects]]
+  from = "/home"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/index"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/about-us"
+  to = "/about"
+  status = 301
+
+[[redirects]]
+  from = "/our-services"
+  to = "/services"
+  status = 301
+
+[[redirects]]
+  from = "/projects"
+  to = "/gallery"
+  status = 301
+
+[[redirects]]
+  from = "/testimonials"
+  to = "/reviews"
+  status = 301
+
+[[redirects]]
+  from = "/contact-us"
+  to = "/contact"
+  status = 301
+
+[[redirects]]
+  from = "/quote"
+  to = "/contact"
+  status = 301
+
+[[redirects]]
+  from = "/get-a-quote"
+  to = "/contact"
+  status = 301
+
+[[redirects]]
+  from = "/profile"
+  to = "/ade.pdf"
+  status = 301
+
+[[redirects]]
+  from = "/company-profile"
+  to = "/ade.pdf"
+  status = 301
+
+# ---------------------------------------------------------------------------
+# Hide Repo-Only Documentation & Custom 404 Fallback
+# ---------------------------------------------------------------------------
+
+[[redirects]]
+  from = "/README.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404
+
+# ---------------------------------------------------------------------------
+# Security & Caching Headers
+# ---------------------------------------------------------------------------
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

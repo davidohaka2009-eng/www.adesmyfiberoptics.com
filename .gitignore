@@ -1,0 +1,11 @@
+# Local Netlify CLI state
+.netlify/
+
+# Dependencies (if any local dev tools are installed later)
+node_modules/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
